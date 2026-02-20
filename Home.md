@@ -1,5 +1,5 @@
 # Lab 4. The Brain: Microcontrollers
-* By: Emily Culver and Gretchen
+* By: Emily Culver and Gretchen Wahoff
 * Date: February 21, 2026
 
 # Introduction
