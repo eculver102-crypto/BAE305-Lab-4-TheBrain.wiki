@@ -5,9 +5,9 @@
 # Introduction
 The purpose of this lab was to learn the basics of microcontrollers. Microcontrollers are the "brain" of lots of electronic devices. Using our computers, the simple circuits we built, and the Arduino IDE software, we programmed, compiled, and uploaded code to our controller.  Through this process, we refreshed our coding background, became more familiar with the Arduino IDE software, and increased our understanding of circuits and circuit components. We also explored the concepts, including the difference between analog and digital signals and Pulse Width Modulation (PWM).
 
-## Methods
+# Methods
 
-# Equipment Used
+## Equipment Used
 
 * RedBoard 
 * Oscilloscope
@@ -27,22 +27,24 @@ It was also important that we familiarized ourselves with PWM and the difference
 
 Once we understood the code better, we built our circuit and connected it to the Arduino. 
 
-# Part One- Blinking an LED
+## Part One- Blinking an LED
 
-# Part Two - Controlling an LED with a potentiometer
+## Part Two - Controlling an LED with a potentiometer
 
-# Part Three - Controlling an LED with a photoresistor
+## Part Three - Controlling an LED with a photoresistor
 
-# Part Four - LED dimmer using PWM
+## Part Four - LED dimmer using PWM
 
-## Results
+# Results
 
 
-## Discussion 
+# Discussion 
 * **What Does the Blink Program Do?**
+
 The blink program initializes the Arduino and uses code to make an LED blink on an doff with a delay. 
 
 * **What are the major sections of the computer program, and what does each section do?**
+
 The major sections of the computer program are setup and loop. The set up section tells the Arduino which pin is an output. The loop is what blinks the LED.   
 
 * **Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is, until the light is still blinking but appears to stay constantly illuminated.**  
@@ -64,17 +66,21 @@ Watching a movie has a lot of screens flashing . a movie frame rate is 24 frames
 **d.** Having a delay of 9 the period is 18 ms, the frequency is 1/18 which is 0.055 kHz = 55 Hz. 
 
 * **What is the difference between an analog and a digital signal?**
+
 Analog signals are continuous waves. They mostly occur in real life scenerios such as Sound Waves or a traditional analog clock throughout the day. 
 Digital signals are discrete values and represent information in a binary code (0s and 1s). Examples of digital signals could be a digital clock or control signals in the circuits we built.
 
 * **What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?**
+
 Changing the potentiometer changes the length of the loop, which can change the amount of time between the blinks. 
 
 * **Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light? Does the LED turn off immediately? Why?**
+
 No, the LED turns on after it runs the delay and begins a new loop. For the program to input the new sensor readings, the loop has to run through all delays in the loop. When the object is removed, it turns back off after a delay due to it again running the loop.  
 
-** *Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer**
+* **Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer**
+
 As the potentiometer values increase, the brightness increases as well as the width of the pulse. As the potentiometer values decrease, the brightness and width of the pulse decrease. We are modulating the pulse width; the frequency and period remain the same. 
 
-## Conclusion
+# Conclusion
 
