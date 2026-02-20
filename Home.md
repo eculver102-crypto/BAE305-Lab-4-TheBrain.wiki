@@ -18,13 +18,12 @@ The purpose of this lab was to learn the basics of microcontrollers. Microcontro
 * Photoresistor
 * A computer running Arduino IDE
 
-
 ## Test Procedures
 
-** Objective: Familiarize yourself with the Arduino IDE and RedBoard ** 
+**Objective: Familiarize yourself with the Arduino IDE and RedBoard** 
 At the start of this lab, both lab partners needed a refresher on coding language. We learned that code in Arduino has three sections: Initialization, where variables are created and settings are initialized, Setup, which is run once and sets up sensors or devices and starts a serial communication with your computer, and Loop, which is run an infinite number of times and is where your computer reacts to sensors and updates outputs. 
 
-It was also important that we familiarized ourselves with PWM. We learned the difference between an analog signal, a signal that represents continuous data,  and a digital signal, a type of signal that represents data as a sequence of discrete values. 
+It was also important that we familiarized ourselves with PWM and the difference between an analog signal and a digital signal.
 
 Once we understood the code better, we built our circuit and connected it to the Arduino. 
 
@@ -40,7 +39,42 @@ Once we understood the code better, we built our circuit and connected it to the
 
 
 ## Discussion 
+* **What Does the Blink Program Do?**
+The blink program initializes the Arduino and uses code to make an LED blink on an doff with a delay. 
 
+* **What are the major sections of the computer program, and what does each section do?**
+The major sections of the computer program are setup and loop. The set up section tells the Arduino which pin is an output. The loop is what blinks the LED.   
+
+* **Your LED flashes with a delay from the uploaded code. Decrease this delay (after both write instructions) until the LED just stops blinking—that is, until the light is still blinking but appears to stay constantly illuminated.**  
+
+We decreased the delay in increments, starting by moving from 1000 to 500, to 100, to 10, to 9. At 9, the LED appears to stay constantly illuminated.  
+
+**a.** What is the value of your delay now? 
+
+Our delay is at 9.  
+
+**b.** What field may this “persistence of vision” play a greater role in? 
+
+LED Screens so, movies 
+
+**Discuss this further in your lab report.** 
+
+Watching a movie has a lot of screens flashing . a movie frame rate is 24 frames per second (fps). The general population can’t distinguish the difference between this and 120 fps. Movie watchers or creators think 120 fps is the best. 60 Hz is what typical screens are at.  
+
+**d.** Having a delay of 9 the period is 18 ms, the frequency is 1/18 which is 0.055 kHz = 55 Hz. 
+
+* **What is the difference between an analog and a digital signal?**
+Analog signals are continuous waves. They mostly occur in real life scenerios such as Sound Waves or a traditional analog clock throughout the day. 
+Digital signals are discrete values and represent information in a binary code (0s and 1s). Examples of digital signals could be a digital clock or control signals in the circuits we built.
+
+* **What happens to the Serial Monitor Refresh rate as you move the potentiometer to control the LED blinking time?**
+Changing the potentiometer changes the length of the loop, which can change the amount of time between the blinks. 
+
+* **Does the LED turn on immediately after blocking the light? What about when you remove the object blocking the light? Does the LED turn off immediately? Why?**
+No, the LED turns on after it runs the delay and begins a new loop. For the program to input the new sensor readings, the loop has to run through all delays in the loop. When the object is removed, it turns back off after a delay due to it again running the loop.  
+
+** *Connect the oscilloscope to the LED pin and observe and record what happens to the signal and the LED brightness when you turn the knob of the potentiometer**
+As the potentiometer values increase, the brightness increases as well as the width of the pulse. As the potentiometer values decrease, the brightness and width of the pulse decrease. We are modulating the pulse width; the frequency and period remain the same. 
 
 ## Conclusion
 
