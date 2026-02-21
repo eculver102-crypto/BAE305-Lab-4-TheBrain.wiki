@@ -29,6 +29,25 @@ Once we understood the code better, we built our circuit and connected it to the
 
 ## Part One- Blinking an LED
 
+The goal of this part is to run test code with our Arduino. We did this using code that was created for us on Arduino IDE, the prorgram that uploads code to an Arduino. When this code ran, it made the LED blink, showing us that our circuit was connected properly. Parts of this initial code will be used in the rest of this lab. The code we used is shown below.
+
+'''
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(1000);                      // wait for a second
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(1000);                      // wait for a second
+}
+'''
+
+
 ## Part Two - Controlling an LED with a potentiometer
 
 ## Part Three - Controlling an LED with a photoresistor
