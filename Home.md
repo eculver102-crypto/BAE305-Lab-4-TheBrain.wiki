@@ -29,9 +29,23 @@ Once we understood the code better, we built our circuit and connected it to the
 
 ## Part One- Blinking an LED
 
-The goal of this part is to run test code with our Arduino. We did this using code that was created for us on Arduino IDE, the prorgram that uploads code to an Arduino. When this code ran, it made the LED blink, showing us that our circuit was connected properly. Parts of this initial code will be used in the rest of this lab. The code we used is shown below.
+The goal of this part is to run test code with our Arduino. First we built our circit connecting our 330 ohm resistor and LED in series and connected it to pin 13 and ground on the red board. The schematic and circuit are shown in Figures 1 and 2 below. 
 
-'''
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/75be11df-fed8-4b60-81b9-7ce5fae22adc" />
+
+
+ _Figure 1: Schematic of the Circuit._
+
+
+<img src="https://github.com/user-attachments/assets/e0a384ca-f1e1-479f-baca-f1f2983b7427" width="400" />
+
+
+
+_Figure 2: Circuit with 330 ohm resistior and LED._
+
+Then we connected the completed circuit to Arduino IDE to make the LED blink. We did this using code that was created for us in the examples tab on Arduino IDE. When this code ran, it made the LED blink, showing us that our circuit was connected properly. Parts of this initial code will be used in the rest of this lab. The code we used is shown below.
+
+```cpp
 // the setup function runs once when you press reset or power the board
 void setup() {
   // initialize digital pin LED_BUILTIN as an output.
@@ -45,10 +59,24 @@ void loop() {
   digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
   delay(1000);                      // wait for a second
 }
-'''
+
+```
+We changed the delay value until the LED was steady.  
 
 
 ## Part Two - Controlling an LED with a potentiometer
+
+For this part we added a potentiometer to the circuit previously built in step one. The potentiometer changes the resistance in the circuit resulting in the ability to increase or decrease the brightness or in this lab's case the blinking frequency of the LED. In Figure 3 and 4 below, you will see the schematic and constructed circuit. 
+
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/39957395-cabb-4b0b-a0a9-f20ceeca9734" />
+
+_Figure 3: Schematic of Circuit with Potentiometer._
+
+<img width = "500" height = "700" src = "https://github.com/user-attachments/assets/8d1ba1e7-66e5-458c-964b-f54369f035ad" />
+
+_Figure 4: Constructed Circuit with Potentiometer._
+
+After the circuit was built we rotated the potentiometer to change the brightness of the LED. We monitored its function using the serial monitor tool on Arduino IDE. This gave us a window showing different values for when it was Dim vs Bright. 
 
 ## Part Three - Controlling an LED with a photoresistor
 
