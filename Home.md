@@ -43,7 +43,34 @@ The goal of this part is to run test code with our Arduino. First we built our c
 
 _Figure 2: Circuit with 330 ohm resistior and LED._
 
-Then we connected the completed circuit to Arduino IDE to make the LED blink. We did this using code that was created for us in the examples tab on Arduino IDE. When this code ran, it made the LED blink, showing us that our circuit was connected properly. Parts of this initial code will be used in the rest of this lab. The code we used is shown below.
+Then we connected the completed circuit to Arduino IDE to make the LED blink. We did this using code that was created for us in the examples tab on Arduino IDE. When this code ran, it made the LED blink, showing us that our circuit was connected properly. Parts of this initial code will be used in the rest of this lab. The code we used and the modifications made to it are discussed in the results section of this lab. 
+
+
+## Part Two - Controlling an LED with a potentiometer
+
+For this part we added a potentiometer to the circuit previously built in step one. The potentiometer changes the resistance in the circuit resulting in the ability to increase or decrease the brightness or in this lab's case the blinking frequency of the LED. In Figure 3 and 4 below, you will see the schematic and constructed circuit. 
+
+<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/39957395-cabb-4b0b-a0a9-f20ceeca9734" />
+
+_Figure 3: Schematic of Circuit with Potentiometer._
+
+<img width = "500" height = "700" src = "https://github.com/user-attachments/assets/8d1ba1e7-66e5-458c-964b-f54369f035ad" />
+
+_Figure 4: Constructed Circuit with Potentiometer._
+
+After the circuit was built we rotated the potentiometer to change the delay of the LED. We monitored its function using the serial monitor tool on Arduino IDE. This gave us a window showing different values for when it was more delayed versus less delayed. For this we used the same code as before, but added in a new variable "potentiometer" which controls the delay. These changes can be seen in the results section of the report. 
+
+
+
+## Part Three - Controlling an LED with a photoresistor
+
+## Part Four - LED dimmer using PWM
+
+# Results
+
+### Part 1 Results
+
+For this part we changed the delay on the circuit until the LED was steady. In order to do this, we decreased the number in the delay() section of the code from 1000 to 9. 9 was the value that resulted in a steady light from the LED. 
 
 ```cpp
 // the setup function runs once when you press reset or power the board
@@ -61,34 +88,67 @@ void loop() {
 }
 
 ```
-We changed the delay value until the LED was steady.  
+ In this code there are three main sections. Initialization, Set up, and Loop. The initilization part is where a variable is initilized. For this code the initilization step is pinMode. This tells the arduino what pin is an output. The set up is always done one time in code and it is at the beginning. In this code the set up is initializing the pin for the output. Finally a loop in code is what is run an infinite number of times usually until a condition is met. Loops always start with parentheses and end with parentheses. The loop in this code runs the program blinking the light over and over again. 
+
+### Part 2 Results
+
+For part 2 of this lab, we changed the code to include the potentiometer. For this to be successful, we needed to add another initialization. This was added in the loop shown in the code below as "int potentiometer = analogRead(A0). This addition of code tells the arduino to read the potentiometer values to control the LED. Once the variable was initialized, it was placed in the delay() to tell the delay to rely on the potentiometer.  This can be seen in the code below.
+
+```cpp
+// the setup function runs once when you press reset or power the board
+void setup() {
+  // initialize digital pin LED_BUILTIN as an output.
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+// the loop function runs over and over again forever
+void loop() {
+  int potentiometer = analogRead(A0); //reads the potentiometer
+
+  digitalWrite(LED_BUILTIN, HIGH);  // turn the LED on (HIGH is the voltage level)
+  delay(potentiometer);                      // wait for a second
+
+  digitalWrite(LED_BUILTIN, LOW);   // turn the LED off by making the voltage LOW
+  delay(potentiometer);                      // wait for a second
+}
+
+```
+
+### Part 3 Results
+For this part we used a phone flashlight and a  black jacket to change the photo reisitor values. The value read when the jacket was covering the resistor is 34. The value read when the flashlight is shining on the photo resistor is 1050. The brighter it was the higher the values got and the darker it was the lower the values got. We used these to write the code below to create a night light function for the LED. 
+
+```cpp
 
 
-## Part Two - Controlling an LED with a potentiometer
+```
+### Part 4 Results
 
-For this part we added a potentiometer to the circuit previously built in step one. The potentiometer changes the resistance in the circuit resulting in the ability to increase or decrease the brightness or in this lab's case the blinking frequency of the LED. In Figure 3 and 4 below, you will see the schematic and constructed circuit. 
 
-<img width="500" height="300" alt="image" src="https://github.com/user-attachments/assets/39957395-cabb-4b0b-a0a9-f20ceeca9734" />
+```cpp
+// the setup routine runs once when you press reset:
+void setup() {
+    pinMode(3, OUTPUT);
 
-_Figure 3: Schematic of Circuit with Potentiometer._
+  // initialize serial communication at 9600 bits per second:
+  Serial.begin(9600);
 
-<img width = "500" height = "700" src = "https://github.com/user-attachments/assets/8d1ba1e7-66e5-458c-964b-f54369f035ad" />
+}
+  
 
-_Figure 4: Constructed Circuit with Potentiometer._
+// the loop routine runs over and over again forever:
+void loop() {
+  // read the input on analog pin 0:
+  int sensorValue = analogRead(A0);
+  // print out the value you read:
+  Serial.println(sensorValue);
+  delay(1);  // delay in between reads for stability
 
-After the circuit was built we rotated the potentiometer to change the brightness of the LED. We monitored its function using the serial monitor tool on Arduino IDE. This gave us a window showing different values for when it was Dim vs Bright. 
-
-## Part Three - Controlling an LED with a photoresistor
-
-## Part Four - LED dimmer using PWM
-
-# Results
-
+```
 
 # Discussion 
 * **What Does the Blink Program Do?**
 
-The blink program initializes the Arduino and uses code to make an LED blink on an doff with a delay. 
+The blink program initializes the Arduino and uses code to make an LED blink on and off with a delay. 
 
 * **What are the major sections of the computer program, and what does each section do?**
 
