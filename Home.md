@@ -64,16 +64,27 @@ After the circuit was built, we rotated the potentiometer to change the voltage 
 
 ## Part Three - Controlling an LED with a photoresistor
 
-During part three of this lab, we replaced the potentiometer with a photoresistor in series with a 10K resistor. The photoresistor behaves similarly to the potentiometer. It provides a variable resistance and therefore voltage based on the light changes. This voltage output is read by the analog pin and is converted to a digital number between 0-1023. 
+During part three of this lab, we replaced the potentiometer with a photoresistor in series with a 10K resistor. The photoresistor behaves similarly to the potentiometer. It provides a variable resistance and therefore voltage based on the light changes. This voltage output is read by the analog pin and is converted to a digital number between 0-1023. The schematic and constructed circuit are shown in Figures 5 and 6 below.
 
 We wanted to try to have the LED act as a night light. That is, it only turned on when there was little light. To do this, we read the values from the photoresistor and had the Arduino only turn on the LED when the values corresponded to a dark room.
 
-<img width="580" height="419" alt="Screenshot 2026-02-22 at 10 03 51 PM" src="https://github.com/user-attachments/assets/a48601bb-a99b-4804-b02c-216a6b0e9d33" />
-Figure 3: Part 3 Circuit with photoresistor
+<img width="500" height="300" alt="Screenshot 2026-02-22 at 10 03 51 PM" src="https://github.com/user-attachments/assets/a48601bb-a99b-4804-b02c-216a6b0e9d33" />
+
+_Figure 5: Part 3 Circuit with photoresistor._
+
+<img width = "580" height = "500" src= "https://github.com/user-attachments/assets/847ea377-1f05-416f-a745-d754b192ec72" />
+
+_Figure 6: Completed circuit with photoresistor._
+
 
 ## Part Four - LED dimmer using PWM
  
-For the final part of this lab, we used the circuit from part 2 and changed the LED input pin from pin 13 to PWM 5 on our circuit board. We then had the Arduino read the voltage from the potentiometer (values from 0-1023) and map it to a value that the PWM can be (from 0-255).
+For the final part of this lab, we used the circuit from part 2 and changed the LED input pin from pin 13 to PWM 5 on our circuit board. We then had the Arduino read the voltage from the potentiometer (values from 0-1023) and map it to a value that the PWM can be (from 0-255). Then we connected the Oscilliscope to the LED pin and adjusted the brightness with the potentiometer. An image of what the addition of the oscilliscope looks like is shown in Figure 7 below. The results shown on the oscilliscope are in the results section of this report.
+
+<img width = " 580 " height = "500" src = "https://github.com/user-attachments/assets/786cd337-7b67-4579-b7b8-c38cd6103eab" />
+
+_Figure 7: Circuit in connection with grey oscilliscope pobe._
+
 
 
 
@@ -181,6 +192,18 @@ map(sensorValue, 0, 1023, 0, 255)
 }
 
 ```
+The results read on the oscilliscope are shown in Figures 8 and 9 below.
+
+<img width = "580" height = "500" Src = "https://github.com/user-attachments/assets/3b1b4f21-a666-4f73-9f51-334cdd01bca8" />
+
+_Figure 8: Oscilliscope reading when the brightness was increased._
+
+<img width = "580" height = "500" Src = "https://github.com/user-attachments/assets/6df86d86-2ab3-40c7-9be7-570111c22f6f" />
+
+_Figure 9: Oscilliscope reading when the brightness was decreased._ 
+
+
+
 
 
 # Discussion 
