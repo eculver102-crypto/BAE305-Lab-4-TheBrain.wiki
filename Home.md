@@ -1,6 +1,6 @@
 # Lab 4. The Brain: Microcontrollers
 * By: Emily Culver and Gretchen Wahoff
-* Date: February 21, 2026
+* Date: February 23, 2026
 
 # Introduction
 The purpose of this lab was to learn the basics of microcontrollers. Microcontrollers are the "brain" of lots of electronic devices. Using our computers, the simple circuits we built, and the Arduino IDE software, we programmed, compiled, and uploaded code to our controller.  Through this process, we refreshed our coding background, became more familiar with the Arduino IDE software, and increased our understanding of circuits and circuit components. We also explored the concepts, including the difference between analog and digital signals and Pulse Width Modulation (PWM).
